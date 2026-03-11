@@ -19,7 +19,7 @@ static NSArray *allowedImageExtensions(void) {
 }
 
 @interface ColorSwatchView : NSView
-@property (nonatomic, strong) NSColor *fillColor;
+@property (nonatomic, retain) NSColor *fillColor;
 @end
 @implementation ColorSwatchView
 - (void)drawRect:(NSRect)dirtyRect {
@@ -53,17 +53,17 @@ static NSArray *allowedImageExtensions(void) {
 @end
 
 @interface PhotoWindow () <CanvasViewDelegate>
-@property (nonatomic, strong) PhotoContentView *contentContainer;
-@property (nonatomic, strong) NSScrollView *scrollView;
-@property (nonatomic, strong) CanvasView *canvasView;
-@property (nonatomic, strong) NSView *toolStrip;
-@property (nonatomic, strong) NSButton *pencilButton;
-@property (nonatomic, strong) NSButton *eraserButton;
-@property (nonatomic, strong) NSButton *colorButton;
-@property (nonatomic, strong) ColorSwatchView *colorSwatch;
+@property (nonatomic, retain) PhotoContentView *contentContainer;
+@property (nonatomic, retain) NSScrollView *scrollView;
+@property (nonatomic, retain) CanvasView *canvasView;
+@property (nonatomic, retain) NSView *toolStrip;
+@property (nonatomic, retain) NSButton *pencilButton;
+@property (nonatomic, retain) NSButton *eraserButton;
+@property (nonatomic, retain) NSButton *colorButton;
+@property (nonatomic, retain) ColorSwatchView *colorSwatch;
 @property (nonatomic, copy) NSString *documentPath;
 @property (nonatomic, assign) BOOL documentDirty;
-@property (nonatomic, strong) NSArray *folderImagePaths;  // sorted paths in current folder
+@property (nonatomic, retain) NSArray *folderImagePaths;  // sorted paths in current folder
 @property (nonatomic, assign) NSInteger currentFolderIndex;
 @end
 
