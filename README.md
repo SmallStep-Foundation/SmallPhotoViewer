@@ -11,16 +11,16 @@ A photo viewer with basic editing tools for GNUstep. Uses [SmallStepLib](../Smal
 
 ## Build
 
-1. Build and install SmallStepLib:
+1. Build SmallStepLib:
 
    ```bash
-   cd ../SmallStepLib && make && make install
+   cd ../SmallStepLib && make
    ```
 
 2. Build SmallPhotoViewer:
 
    ```bash
-   cd ../SmallPhotoViewer
+   cd ../PhotoViewer
    make
    ```
 
@@ -34,4 +34,4 @@ A photo viewer with basic editing tools for GNUstep. Uses [SmallStepLib](../Smal
 ## Dependencies
 
 - GNUstep (gui, base)
-- [SmallStepLib](../SmallStepLib) (installed; includes CanvasView)
+- [SmallStepLib](../SmallStepLib) (built from `../SmallStepLib`; includes CanvasView)

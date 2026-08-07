@@ -18,10 +18,13 @@ static NSArray *allowedImageExtensions(void) {
     return [NSArray arrayWithObjects:@"png", @"jpg", @"jpeg", @"bmp", @"tiff", @"tif", @"gif", nil];
 }
 
-@interface ColorSwatchView : NSView
+@interface ColorSwatchView : NSView {
+    NSColor *_fillColor;
+}
 @property (nonatomic, retain) NSColor *fillColor;
 @end
 @implementation ColorSwatchView
+@synthesize fillColor = _fillColor;
 - (void)drawRect:(NSRect)dirtyRect {
     (void)dirtyRect;
     NSColor *c = _fillColor ?: [NSColor blackColor];
@@ -53,18 +56,6 @@ static NSArray *allowedImageExtensions(void) {
 @end
 
 @interface PhotoWindow () <CanvasViewDelegate>
-@property (nonatomic, retain) PhotoContentView *contentContainer;
-@property (nonatomic, retain) NSScrollView *scrollView;
-@property (nonatomic, retain) CanvasView *canvasView;
-@property (nonatomic, retain) NSView *toolStrip;
-@property (nonatomic, retain) NSButton *pencilButton;
-@property (nonatomic, retain) NSButton *eraserButton;
-@property (nonatomic, retain) NSButton *colorButton;
-@property (nonatomic, retain) ColorSwatchView *colorSwatch;
-@property (nonatomic, copy) NSString *documentPath;
-@property (nonatomic, assign) BOOL documentDirty;
-@property (nonatomic, retain) NSArray *folderImagePaths;  // sorted paths in current folder
-@property (nonatomic, assign) NSInteger currentFolderIndex;
 @end
 
 @implementation PhotoWindow

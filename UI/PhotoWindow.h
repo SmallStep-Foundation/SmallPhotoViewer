@@ -9,7 +9,24 @@
 
 #import <AppKit/AppKit.h>
 
-@interface PhotoWindow : NSWindow
+@class CanvasView;
+@class ColorSwatchView;
+@class PhotoContentView;
+
+@interface PhotoWindow : NSWindow {
+    PhotoContentView *_contentContainer;
+    NSScrollView *_scrollView;
+    CanvasView *_canvasView;
+    NSView *_toolStrip;
+    NSButton *_pencilButton;
+    NSButton *_eraserButton;
+    NSButton *_colorButton;
+    ColorSwatchView *_colorSwatch;
+    NSString *_documentPath;
+    BOOL _documentDirty;
+    NSArray *_folderImagePaths;  // sorted paths in current folder
+    NSInteger _currentFolderIndex;
+}
 
 - (void)openDocument;
 - (void)saveDocument;
